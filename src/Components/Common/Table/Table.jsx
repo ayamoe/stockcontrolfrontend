@@ -8,17 +8,14 @@ const getValue = (object, path) => {
     );
 };
 
-export default function Table({ data = [], pagename ,fields }) {
+export default function Table({ data, pagename ,fields }) {
     
     return (
         <div className="page-card table-card">
 
             <div className="card-head">
-
                 <h3>{pagename} Inventory</h3>
-
-                <div className="toolbar">
-
+                 <div className="toolbar">
                     <input
                         className="search"
                         type="text"
@@ -58,12 +55,9 @@ export default function Table({ data = [], pagename ,fields }) {
                 <tbody>
 
                     {data.map((item) => (
-
                         <tr key={item.id}>
-
                             <td>{item.id}</td>
-
-                            {fields.map((field) => (
+                             {fields.map((field) => (
 
                                 <td key={field.name}>
                                     {getValue(item, field.name) ?? ""}
@@ -86,8 +80,7 @@ export default function Table({ data = [], pagename ,fields }) {
                                     className="icon-btn"
                                     onClick={() =>
                                         console.log("Details", item.id)
-                                    }
-                                >
+                                    } >
                                     Details
                                 </button>
 

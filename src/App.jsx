@@ -7,19 +7,14 @@ import { useContext,createContext, useState } from "react";
 import Layout from "./Components/Layouts/Layout"
 import Login  from "./Pages/login";
 import AuthProvider from "./Context/AuthContext";
-import Accessories from "./Pages/Products/Accessories"
-import Item from "./Components/Common/Table/Table";
-import Monitor from "./Pages/Products/Monitor";
-import Printer from "./Pages/Products/Printer";
-import CCTV from "./Pages/Products/CCTV";
-import Ups from "./Pages/Products/Ups";
 import Dashboard from "./Pages/Dashboard/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
-import Computer from "./Pages/Products/Computer";
-import FixeAssetTable from "./Pages/StockActivity/FixeAssetForm/FixeAssetTable";
+import FixeAssetTable from "./Pages/StockActivity/AssignmentHistory/AssignmentHistory";
 import ItemModal from "./Components/Common/Modal/ItemModal";
 import FixeAssetForm from "./Components/Common/Forms/FixedAssetForm";
 import UserList from "./Pages/Users/UserList";
+import Product from "./Pages/Products/Product";
+import ActivityLog from "./Pages/StockActivity/Activity/ActivityLog";
 
 
 const AppContext = createContext();
@@ -39,28 +34,36 @@ const router = createBrowserRouter([
         element: <Layout />,
         children: [
           {
+            path : "/pabx",
+            element : <Product name="pabx"/>
+          },
+          {
+            path : "/nvrdvr",
+            element : <Product name = "nvrdvr"/>
+          },
+          {
             path: "/dashboard",
             element: <Dashboard />,
           },
           {
             path: "/printer",
-            element: <Printer />,
+            element: <Product name="printer" />,
           },
           {
             path: "/cctv",
-            element: <CCTV />,
+            element: <Product name="cctv" />,
           },
           {
             path: "/item",
-            element: <Item />,
+            element: <Product name="item" />,
           },
           {
             path: "/ups",
-            element: <Ups />,
+            element: <Product name="ups" />,
           },
           {
             path: "/accessories",
-            element: <Accessories/>
+            element: <Product name="accessory"/>
           },
           {
             path: "/assignmenttable",
@@ -72,15 +75,49 @@ const router = createBrowserRouter([
           },
           {
             path: "/computer",
-            element : <Computer/>
+            element : <Product name="computer"/>
           },
           {
             path: "/monitor",
-            element: <Monitor />,
+            element: <Product name="monitor" />,
+          },
+          {
+            path: "/networkdevice",
+            element : <Product name="networkDevice"/>
+          },
+          {
+            path : "/mobiledevice",
+            element : <Product name="mobiledevice"/>
+          },
+          {
+            path : "/tv",
+            element : <Product name="tv"/>
+          },{
+            path : "/storageDevice",
+            element : <Product name="storageDevice"/>
+          },
+          {
+            path : "/computerParts",
+            element : <Product name="computerParts"/>
+
           },
           {
             path : "users",
             element : <UserList/>
+          },
+          {
+            path : "/server",
+            element : <Product name="server"/>
+          },{
+            path : "/tools",
+            element : <Product name="itTools"/>
+          },
+          {
+            path : "/cable",
+            element : <Product name="cable"/>
+          },{
+            path : "/activitylog",
+            element : <ActivityLog/>
           }
         ],
       },

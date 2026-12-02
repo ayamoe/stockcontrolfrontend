@@ -1,46 +1,63 @@
 .item-form {
     width: 100%;
-    height: 70%;
+    height: 50%;
+    padding: 16px;
+    box-sizing: border-box;
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    overflow-x: auto;
-    overflow-y: auto;
+   
 }
 
-.item-form table {
+/* Each Item Card */
+.product-card {
     width: 100%;
-    min-width: 700px;
-    max-height: 500px;
-    border-collapse: collapse;
+    margin-bottom: 16px;
+    padding: 18px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
 }
 
-.item-form thead {
-    background: #f7f8fa;
+/* Card Header */
+.product-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eef0f3;
 }
 
-.item-form th {
-    padding: 12px 14px;
-    border-bottom: 1px solid #e5e7eb;
+.product-card-header h3 {
+    margin: 0;
+    color: #17233c;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Form Fields */
+.product-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
     color: #475569;
     font-size: 13px;
     font-weight: 600;
-    text-align: left;
-    white-space: nowrap;
 }
 
-.item-form td {
-    padding: 9px 10px;
-    border-bottom: 1px solid #eef0f3;
-    vertical-align: middle;
-}
-
-.item-form tbody tr:hover {
-    background: #fafbfc;
-}
-
-.item-form input,
-.item-form select {
+.product-fields input,
+.product-fields select {
     width: 100%;
     height: 38px;
     padding: 0 10px;
@@ -53,37 +70,37 @@
     outline: none;
 }
 
-.item-form input:focus,
-.item-form select:focus {
+.product-fields input:focus,
+.product-fields select:focus {
     border-color: #4f6ef7;
 }
 
-.item-form input::placeholder {
+.product-fields input::placeholder {
     color: #a0a7b4;
 }
 
-.item-form th:last-child {
-    width: 55px;
-    text-align: center;
+/* Add and Remove Buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
 }
 
-.item-form td:last-child {
-    width: 55px;
-    text-align: center;
-}
-
-.add-btn {
-    width: 32px;
-    height: 32px;
-    padding: 0;
+.add-btn,
+.remove-btn {
+    height: 36px;
+    padding: 0 14px;
     border: 1px solid #d9dee7;
     border-radius: 6px;
     background: #ffffff;
-    color: #4f6ef7;
-    font-size: 20px;
-    line-height: 30px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
+}
+
+.add-btn {
+    color: #4f6ef7;
 }
 
 .add-btn:hover {
@@ -92,6 +109,32 @@
     border-color: #4f6ef7;
 }
 
-.add-btn:active {
+.remove-btn {
+    color: #dc3545;
+}
+
+.remove-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+    border-color: #dc3545;
+}
+
+.add-btn:active,
+.remove-btn:active {
     transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .product-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .item-form {
+        padding: 10px;
+    }
+
+    .product-card {
+        padding: 14px;
+    }
 }

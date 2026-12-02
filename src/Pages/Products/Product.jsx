@@ -7,11 +7,13 @@ import Table from "../../Components/Common/Table/Table";
 import AddItemButton from "../../Components/Common/Button/AddItemButton";
 import { setProducts } from "../../Services/ProductService/setProductService";
 import { getFields } from "../../Services/ProductService/fieldService";
-
+import Pagehead from "../../Components/Common/Table/PageHead";
+import { manualData } from "../manualdata";
+const USE_MANUAL_DATA = false;
 export default function Product({ name }) {
     const { token } = useAuth();
     const { pagesize ,mode,setMode} = useApp();
-    const [product, setProduct] = useState([]);
+    
     const [open, setOpen] = useState(false);
 
     const fields = getFields(name);
@@ -23,27 +25,31 @@ export default function Product({ name }) {
         setProduct(data?.content || []);
     };
 
+    const [product, setProduct] = useState(
+     []
+    );
+
+      
+
     const handleproductdata = async (data) => {
         console.log("SetProductData",data)
         const response = await setProducts(token, data, name);
-        setProduct(prev => {
-
-            return [...prev, ...response];
-        });
+         setProduct((prev) => [...prev, response]);
         console.log(data);
         setOpen(false);
-        setMode(!mode);
+        setMode(!mode); 
     };
 
     useEffect(() => {
         if (!token) return;
-
+        setProduct([]);
         getProduct();
         
     }, [token, pagesize, name]);
 
     return (
         <div>
+            <Pagehead pagename={name}/>
             <Table
                 data={product}
                 pagename={name}
@@ -59,8 +65,8 @@ export default function Product({ name }) {
             />
 
             <AddItemButton
-                onClick={() => setOpen(true)}
-                BtnName="Add Item"
+                onOpen={() => setOpen(true)}
+                BtnName={name.charAt(0).toUpperCase() + name.slice(1)}
             />
         </div>
     );

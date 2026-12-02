@@ -1,6 +1,6 @@
 import './button.css'
 import { useNavigate } from 'react-router-dom'
-export default function FormActionButton({onClick,onClose}){
+export default function FormActionButton({onSave,onClose}){
     const navigate =useNavigate();
     return(
         <div className="form-actions">
@@ -15,7 +15,7 @@ export default function FormActionButton({onClick,onClose}){
                     <button
                         type="button"
                         className="save-btn"
-                        onClick={onClick}
+                        onClick={onSave}
                     >
                         Save
                     </button>

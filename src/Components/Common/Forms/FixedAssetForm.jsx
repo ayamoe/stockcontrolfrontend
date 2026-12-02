@@ -243,7 +243,7 @@ export default function FixeAssetForm() {
                 </div>
 
             </div>
-            <FormActionButton routePage="assignmenttable"/>
+            <FormActionButton routePage="assignmenttable" onClose={()=> navigate("/assignmenttable")}/>
 
         </div>
     );

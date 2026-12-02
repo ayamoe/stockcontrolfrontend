@@ -11,11 +11,15 @@ const productConfig = {
         endpoint: "/products/computer",
 
         fields: (row) => ({
+            assetId: row.assetId,
+            hostName: row.hostName,
+            ram: row.ram,
             cpu: row.cpu,
-            ram: Number(row.ram),
             ssd: row.ssd,
-            graphic: Number(row.graphic),
-            type: row.type
+            graphic: row.graphic,
+            type: row.type,
+            macAddress: row.macAddress,
+            screenSize :  row.screenSize
         })
     },
 
@@ -23,7 +27,13 @@ const productConfig = {
         endpoint: "/products/printer",
 
         fields: (row) => ({
-            type: row.type
+            assetId: row.assetId,
+            printTechnology: row.printTechnology,
+            printerType: row.printerType,
+            colorType : row.colorType,
+            connectivity: row.connectivity,
+            inkModel: row.inkModel,
+            pageCount: Number(row.pageCount)
         })
     },
 
@@ -31,6 +41,7 @@ const productConfig = {
         endpoint: "/products/monitor",
 
         fields: (row) => ({
+            
             resolution: row.resolution
         })
     },
@@ -60,18 +71,20 @@ export const setProducts = async (token, data, pagename) => {
         throw new Error(`Unknown product type: ${pagename}`);
     }
     
-    const payload = data.map(row => ({
-        item: {
-            itemId: row.item.itemId,
-            name: row.item.name,
-            sn: row.item.sn,
-            quantity: Number(row.item.quantity),
-            status: row.item.status
-        },
+            const payload = {
+            item: {
+                name: data.item.name,
+                sn: data.item.sn,
+                model: data.item.model,
+                condition: data.item.condition,
+                status: data.item.status,
+                warrantyexpiry: data.item.warrantyExpiry,
+                remarks: data.item.remarks,
+                createDate: data.item.createDate
+            },
 
-        ...config.fields(row)
-    }));
-
+            ...config.fields(data)
+        };
     console.log("PAYLOAD:", payload);
 
     const response = await fetch(

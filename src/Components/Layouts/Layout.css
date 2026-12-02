@@ -123,49 +123,33 @@ button {
 .nav-label {
     margin: 18px 10px 7px;
 
-    color: #64748b;
+    color: #53f32b;
 
-    font-size: 10px;
+    font-size: 20px;
     font-weight: 700;
 
     letter-spacing: 1px;
 }
 
+/* =========================
+   NAV ITEMS
+========================= */
+
 .nav-item {
     width: 100%;
-
     display: flex;
     align-items: center;
-
     gap: 12px;
-
     padding: 11px 13px;
-
     border: 0;
     border-radius: 8px;
-
     background: transparent;
-
     color: #cbd5e1;
-
     font-size: 14px;
     font-weight: 500;
-
     text-align: left;
-
     cursor: pointer;
-
     transition: 0.2s ease;
-}
-
-.nav-item span {
-    width: 22px;
-    min-width: 22px;
-
-    display: flex;
-    justify-content: center;
-
-    font-size: 16px;
 }
 
 .nav-item:hover {
@@ -181,6 +165,50 @@ button {
 .nav-item:active {
     transform: scale(0.98);
 }
+
+/* Lucide Icons */
+
+.icon-item {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke-width: 1.8;
+}
+
+/* Menu Text */
+
+.nav-item span {
+    padding-left: 0;
+}
+
+/* Arrow */
+
+.nav-arrow {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.nav-arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Child Menu */
+
+.nav-children {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+    background: transparent;
+}
+
+.nav-child {
+    font-size: 13px;
+    padding: 10px 13px;
+}
+
 
 
 /* =========================

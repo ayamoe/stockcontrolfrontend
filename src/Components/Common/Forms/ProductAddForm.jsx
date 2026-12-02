@@ -1,185 +1,130 @@
 
-    import { useState } from "react";
-    import "./form.css";
+import { useState } from "react";
+import "./form.css";
 
-    export default function ProductAddForm({fields,pagename,setProductAdd }) {
-        const [rows, setRows] = useState([
-            {
-                item:{
-                    status : "Available",
-                    quantity : 1
-                }
-            }
-        ]);
+export default function ProductAddForm({
+    fields,
+    pagename,
+    setProductAdd
+}) {
 
-        const handleChange = (rowIndex, fieldName, value) => {
-            const newRows = [...rows];
-            const keys= fieldName.split(".");
-            newRows[rowIndex] = {
-                ...newRows[rowIndex]}
-            let current = newRows[rowIndex];
-            keys.forEach((key,index) => {
-                if(index=== keys.length-1){
-                    current[key]= value;
-                }
-                else{
-                    current[key]= {
-                        ...current[key]
-                    };
-                    current = current[key];
-                }
-            });
+    const [product, setProduct] = useState({
+        item: {
+            status: "Available",
+            quantity: 1
+        }
+    });
 
-            setRows(newRows);
-            setProductAdd(newRows);
-        };
-        function getValue(row, fieldName) {
-                const keys = fieldName.split(".");
+    const handleChange = (fieldName, value) => {
 
-                let current = row;
+        const keys = fieldName.split(".");
+        const newProduct = { ...product };
 
-                keys.forEach((key) => {
-                    current = current?.[key];
-                });
+        let current = newProduct;
 
-    return current ?? "";
-}
+        keys.forEach((key, index) => {
 
-        const addRow = () => {
-            setRows([
-                ...rows,
-                {                    
-                    item:{
-                        status : "Available",
-                        quantity : 1
-                    }
-                }
-            ]);
-        };
-
-        const removeRow = (rowIndex) => {
-            if (rows.length === 1) {
-                alert("you cannot remove this row");
-                return;
+            if (index === keys.length - 1) {
+                current[key] = value;
+            } else {    
+                current[key] = { ...current[key] };
+                current = current[key];
             }
 
-            const newRows = rows.filter(
-                (_, index) => index !== rowIndex
-            );
+        });
 
-            setRows(newRows);
-            setProductAdd(newRows);
-        };
+        setProduct(newProduct);
+        setProductAdd(newProduct);
+    };
 
-        return (
-            <div className="item-form">
+    function getValue(fieldName) {
 
-                <h1>Add Form {pagename}</h1>
+        const keys = fieldName.split(".");
+        let current = product;
 
-                <table>
+        keys.forEach((key) => {
+            current = current?.[key];
+        });
 
-                    <thead>
-                        <tr>
-                            {fields.map((field) => (
-                                <th key={field.name}>
-                                    {field.label}
-                                </th>
-                            ))}
+        return current ?? "";
+    }
 
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+    return (
+        <div className="item-form">
 
-                    <tbody>
+            <h1>Add Form {pagename}</h1>
 
-                        {rows.map((row, rowIndex) => (
+            <div className="product-card">
 
-                            <tr key={rowIndex}>
+                <div className="product-card-header">
+                    <h3>{pagename}</h3>
+                </div>
 
-                                {fields.map((field) => (
+                <div className="product-fields">
 
-                                    <td key={field.name}>
+                    {fields.map((field) => (
 
-                                        {field.name === "item.status" ? (
+                        <div
+                            className="form-group"
+                            key={field.name}
+                        >
 
-                                            <select
-                                                name={field.name}
-                                                value={getValue(row,field.name)}
-                                                onChange={(e) =>
-                                                    handleChange(
-                                                        rowIndex,
-                                                        field.name,
-                                                        e.target.value
-                                                    )
-                                                }
-                                            >
-                            
-                                                <option value="Available">
-                                                    Available
-                                                </option>
-                                                <option value="Damage">
-                                                    Damage
-                                                </option>
-                                                <option value="Assigned">
-                                                    Assigned
-                                                </option>
-                                            </select>
+                            <label>{field.label}</label>
 
-                                        ) : (
+                            {field.name === "item.status" ? (
 
-                                            <input
-                                                type={field.type}
-                                                name={field.name}
-                                                value={getValue(row,field.name)}
-                                                readOnly={
-                                                    field.name === "item.quantity" &&
-                                                    pagename !== "items"
-                                                }
-                                                onChange={(e) =>
-                                                    handleChange(
-                                                        rowIndex,
-                                                        field.name,
-                                                        e.target.value
-                                                    )
-                                                }
-                                            />
+                                <select
+                                    name={field.name}
+                                    value={getValue(field.name)}
+                                    onChange={(e) =>
+                                        handleChange(
+                                            field.name,
+                                            e.target.value
+                                        )
+                                    }
+                                >
+                                    <option value="Available">
+                                        Available
+                                    </option>
 
-                                        )}
+                                    <option value="Damage">
+                                        Damage
+                                    </option>
 
-                                    </td>
+                                    <option value="Assigned">
+                                        Assigned
+                                    </option>
 
-                                ))}
+                                </select>
 
-                                <td className="add-cell">
+                            ) : (
 
-                                    <button
-                                        type="button"
-                                        onClick={addRow}
-                                        className="add-btn"
-                                    >
-                                        +
-                                    </button>
+                                <input
+                                    type={field.type}
+                                    name={field.name}
+                                    value={getValue(field.name)}
+                                    readOnly={
+                                        field.name === "item.quantity" &&
+                                        pagename !== "items"
+                                    }
+                                    onChange={(e) =>
+                                        handleChange(
+                                            field.name,
+                                            e.target.value
+                                        )
+                                    }
+                                />
 
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            removeRow(rowIndex)
-                                        }
-                                        className="add-btn"
-                                    >
-                                        *
-                                    </button>
+                            )}
 
-                                </td>
+                        </div>
 
-                            </tr>
+                    ))}
 
-                        ))}
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
-        );
-    }
+
+        </div>
+    );
+}

@@ -1,8 +1,8 @@
 import "./button.css"
-export default function addItemButton({onClick,BtnName}){
+export default function addItemButton({onOpen,BtnName}){
    
     return(
-        <button className="add-item-btn" onClick={onClick}>
+        <button className="add-item-btn" onClick={onOpen}>
         + {BtnName}
         </button>
     )
