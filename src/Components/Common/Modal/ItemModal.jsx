@@ -4,7 +4,7 @@ import FormActionButton from "../Button/FormActionButton";
 import ProductAddForm from "../Forms/ProductAddForm";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getFields } from "../../../Services/ProductService/fieldService";
+import { getFields } from "../../../Services/ProductService/config/fieldConfig";
 
 export default function ItemModal({ open, onClose, fields = [], pagename = "",onSave}) {
     const [productData,setProductData]=useState([]);

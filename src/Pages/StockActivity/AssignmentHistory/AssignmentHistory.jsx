@@ -1,5 +1,5 @@
 import Table from "../../../Components/Common/Table/Table";
-import { getFields } from "../../../Services/ProductService/fieldService";
+import { getFields } from "../../../Services/ProductService/config/fieldConfig";
 import { manualData } from "../../manualdata";
 import { useState } from "react";
 import AddItemButton from "../../../Components/Common/Button/AddItemButton";

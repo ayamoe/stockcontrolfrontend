@@ -66,16 +66,16 @@ export default function ProductAddForm({
 
                         <div
                             className="form-group"
-                            key={field.name}
+                            key={field.id}
                         >
 
                             <label>{field.label}</label>
 
-                            {field.name === "item.status" ? (
+                          {field.name === "item.status" ? (
 
                                 <select
                                     name={field.name}
-                                    value={getValue(field.name)}
+                                    value={getValue(field.name) ?? ""}
                                     onChange={(e) =>
                                         handleChange(
                                             field.name,
@@ -83,26 +83,31 @@ export default function ProductAddForm({
                                         )
                                     }
                                 >
-                                    <option value="Available">
-                                        Available
-                                    </option>
-
-                                    <option value="Damage">
-                                        Damage
-                                    </option>
-
-                                    <option value="Assigned">
-                                        Assigned
-                                    </option>
-
+                                    <option value="Available">Available</option>
+                                    <option value="Damage">Damage</option>
+                                    <option value="Assigned">Assigned</option>
                                 </select>
+
+                            ) : field.type === "checkbox" ? (
+
+                                <input
+                                    type="checkbox"
+                                    name={field.name}
+                                    checked={getValue(field.name) ?? false}
+                                    onChange={(e) =>
+                                        handleChange(
+                                            field.name,
+                                            e.target.checked
+                                        )
+                                    }
+                                />
 
                             ) : (
 
                                 <input
                                     type={field.type}
                                     name={field.name}
-                                    value={getValue(field.name)}
+                                    value={getValue(field.name) ?? ""}
                                     readOnly={
                                         field.name === "item.quantity" &&
                                         pagename !== "items"
@@ -116,7 +121,6 @@ export default function ProductAddForm({
                                 />
 
                             )}
-
                         </div>
 
                     ))}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Table from "../../Components/Common/Table/Table";
 import { getUsers } from "../../Services/ProductService/getUserService";
 import { useAuth } from "../../Hooks/useAuth";
-import { getFields } from "../../Services/ProductService/fieldService";
+import { getFields } from "../../Services/ProductService/config/fieldConfig";
 
 export default function UserList(){
     const {token}=useAuth();

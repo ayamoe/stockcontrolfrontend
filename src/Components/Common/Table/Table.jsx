@@ -40,13 +40,13 @@ export default function Table({ data, pagename ,fields }) {
                     <tr>
 
                         <th>ID</th>
-
+                        <th>Name</th>
                         {fields.map((field) => (
                             <th key={field.name}>
                                 {field.label}
                             </th>
                         ))}
-
+                        <th>Status</th>
                         <th>Details</th>
 
                     </tr>
@@ -55,16 +55,23 @@ export default function Table({ data, pagename ,fields }) {
                 <tbody>
 
                     {data.map((item) => (
-                        <tr key={item.id}>
-                            <td>{item.id}</td>
+                        <tr key={item.item.id}>
+                            <td>{item.item.id}</td>
+                            <td>{item.item.name}</td>
                              {fields.map((field) => (
 
                                 <td key={field.name}>
-                                    {getValue(item, field.name) ?? ""}
+                                    {field.type === "checkbox"
+                                        ? (getValue(item, field.name) == null
+                                            ? ""
+                                            : getValue(item, field.name) ? "True" : "False")
+                                        : (getValue(item, field.name) ?? "")
+                                    }
                                 </td>
+                                
 
                             ))}
-
+                            <td>{item.item.status}</td>
                             <td>
 
                                 <button

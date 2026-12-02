@@ -6,7 +6,7 @@ import { useApp } from "../../App";
 import Table from "../../Components/Common/Table/Table";
 import AddItemButton from "../../Components/Common/Button/AddItemButton";
 import { setProducts } from "../../Services/ProductService/setProductService";
-import { getFields } from "../../Services/ProductService/fieldService";
+import { getFields } from "../../Services/ProductService/config/fieldConfig";
 import Pagehead from "../../Components/Common/Table/PageHead";
 import { manualData } from "../manualdata";
 const USE_MANUAL_DATA = false;

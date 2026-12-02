@@ -9,13 +9,17 @@ export default function Pagehead({pagename}){
     const {mode}=useApp()
     const [pageHeadData,setPageHeadData]=useState([]);
 
-    useEffect(()=>{
-       const getItemStatus=async()=>{
-          const response = await itemStatus(token);
-          setPageHeadData(response.filter(item=> item[0]===pagename));
-       }
-       getItemStatus();
-    },[pagename,mode])
+     useEffect(() => {
+    const getItemStatus = async () => {
+        const response = await itemStatus(token);
+
+        setPageHeadData(
+            response.filter(item => item[0] === pagename.toUpperCase())
+        );
+    };
+
+    getItemStatus();
+}, [pagename, mode, token]);
     
     const available= pageHeadData.find(item=> item[1]=== "Available")?.[2] ?? 0;
 

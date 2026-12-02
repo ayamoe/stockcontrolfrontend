@@ -1,4 +1,4 @@
-const API_URL=import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const getProducts = async (token, pagedata, endpoint) => {
     const response = await fetch(
@@ -6,16 +6,19 @@ export const getProducts = async (token, pagedata, endpoint) => {
         {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`,
+                Authorization: `Bearer ${token}`,
             },
         }
     );
 
-    const data = await response.json();
+    const text = await response.text();
+
+    console.log("STATUS:", response.status);
+    console.log("RAW RESPONSE:", text);
 
     if (!response.ok) {
-        throw new Error(data.message || "Failed to get products");
+        throw new Error(text || "Failed to get products");
     }
 
-    return data;
+    return text ? JSON.parse(text) : null;
 };

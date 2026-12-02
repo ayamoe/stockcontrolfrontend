@@ -83,7 +83,7 @@ const router = createBrowserRouter([
           },
           {
             path: "/networkdevice",
-            element : <Product name="networkDevice"/>
+            element : <Product name="networkdevice"/>
           },
           {
             path : "/mobiledevice",
@@ -94,11 +94,11 @@ const router = createBrowserRouter([
             element : <Product name="tv"/>
           },{
             path : "/storageDevice",
-            element : <Product name="storageDevice"/>
+            element : <Product name="storagedevice"/>
           },
           {
             path : "/computerParts",
-            element : <Product name="computerParts"/>
+            element : <Product name="computerparts"/>
 
           },
           {
