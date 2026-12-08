@@ -161,10 +161,36 @@ const productConfig = {
             assetId : row.assetId,
             deviceType : row.deviceType,
             operationSystem : row.operationSystem,
+            storageCapacity : row.storageCapacity,
             ram : row.ram,
             imei : row.imei
         })
+    },
+    ittools : {
+        endpoint : "/products/ittools",
+        fields : (row) => ({
+            name : row.name,
+            toolType : row.toolType,
+            model : row.model,
+            condition : row.condition,
+            Quantity : Number(row.quantity)
+        })
+    },
+    cable : {
+        endpoint : "/products/cable",
+        fields : (row) => ({
+            cableType : row.cableType,
+            cableCategory : row.cableCategory,
+            length : row.length,
+            lengthUnit : row.lengthUnit,
+            connectorType : row.connectorType,
+            shielded : Boolean(row.shielded),
+            color : row.color,
+            quantity : Number(row.quantity)
+
+        })
     }
+
 
 };
 

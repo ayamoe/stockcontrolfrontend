@@ -1,5 +1,5 @@
 
-import productConfig from "./config/productConfig";
+import productConfig from "../config/productConfig";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -10,9 +10,13 @@ export const setProducts = async (token, data, pagename) => {
     if (!config) {
         throw new Error(`Unknown product type: ${pagename}`);
     }
-
-    const payload = {
-        item: {
+    let payload = {};
+    if (pagename === "ittools" || pagename === "cable"){
+       payload = {...config.fields(data)}
+    }
+    else {
+        payload = {
+            item: {
             name: data.item.name,
             sn: data.item.sn,
             model: data.item.model,
@@ -24,8 +28,9 @@ export const setProducts = async (token, data, pagename) => {
         },
 
         ...config.fields(data)
-    };
-
+        }
+    }
+   
     console.log("PAYLOAD:", payload);
 
     const response = await fetch(

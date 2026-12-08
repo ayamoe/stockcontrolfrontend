@@ -15,6 +15,8 @@ import FixeAssetForm from "./Components/Common/Forms/FixedAssetForm";
 import UserList from "./Pages/Users/UserList";
 import Product from "./Pages/Products/Product";
 import ActivityLog from "./Pages/StockActivity/Activity/ActivityLog";
+import RoleManagement from "./Pages/Settings/role-management-react-ui/RoleManagement";
+import AssetDetails from "./Components/Common/Forms/DetailForm";
 
 
 const AppContext = createContext();
@@ -110,7 +112,7 @@ const router = createBrowserRouter([
             element : <Product name="server"/>
           },{
             path : "/tools",
-            element : <Product name="itTools"/>
+            element : <Product name="ittools"/>
           },
           {
             path : "/cable",
@@ -118,6 +120,13 @@ const router = createBrowserRouter([
           },{
             path : "/activitylog",
             element : <ActivityLog/>
+          },
+          {
+            path : "/settings",
+            element : <RoleManagement name="Role"/>
+          },{
+            path : "/details",
+            element : <AssetDetails/>
           }
         ],
       },

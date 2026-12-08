@@ -1,5 +1,7 @@
 
+import { useNavigate } from "react-router-dom";
 import "./Table.css";
+import AssetDetails from "../Forms/DetailForm";
 
 const getValue = (object, path) => {
     return path.split(".").reduce(
@@ -9,6 +11,7 @@ const getValue = (object, path) => {
 };
 
 export default function Table({ data, pagename ,fields }) {
+    const navigate = useNavigate();
     
     return (
         <div className="page-card table-card">
@@ -33,7 +36,8 @@ export default function Table({ data, pagename ,fields }) {
                 </div>
 
             </div>
-
+            <div className="table-scroll">
+       
             <table>
 
                 <thead>
@@ -46,7 +50,7 @@ export default function Table({ data, pagename ,fields }) {
                                 {field.label}
                             </th>
                         ))}
-                        <th>Status</th>
+                         {pagename === "ittools" ? null :<th>Status</th>}
                         <th>Details</th>
 
                     </tr>
@@ -55,9 +59,11 @@ export default function Table({ data, pagename ,fields }) {
                 <tbody>
 
                     {data.map((item) => (
-                        <tr key={item.item.id}>
-                            <td>{item.item.id}</td>
-                            <td>{item.item.name}</td>
+                        <tr key={pagename === "ittools" ? item.id : item.item.id}>
+
+
+                           { pagename === "ittools" ? <td>{item.id}</td> : <td>{item.item.id}</td>}
+                            
                              {fields.map((field) => (
 
                                 <td key={field.name}>
@@ -71,7 +77,7 @@ export default function Table({ data, pagename ,fields }) {
                                 
 
                             ))}
-                            <td>{item.item.status}</td>
+                            {pagename === "ittools" ? null : <td>{item.item.status}</td>}
                             <td>
 
                                 <button
@@ -86,11 +92,13 @@ export default function Table({ data, pagename ,fields }) {
                                 <button
                                     className="icon-btn"
                                     onClick={() =>
-                                        console.log("Details", item.id)
-                                    } >
+                                        navigate("/details", {
+                                            state: { asset: item }
+                                        })
+                                    }
+                                >
                                     Details
                                 </button>
-
                             </td>
 
                         </tr>
@@ -100,7 +108,8 @@ export default function Table({ data, pagename ,fields }) {
                 </tbody>
 
             </table>
-
+                 
+            </div>
         </div>
     );
 }

@@ -132,9 +132,10 @@ const categoryFields = {
         { id: "accessory4", name: "compatibaleDevice", label: "Compatible Device", type: "text" }
     ],
 
-    itTools: [
+    ittools: [
         { id: "itTools1", name: "toolType", label: "Tool Type", type: "text" },
-        { id: "itTools2", name: "model", label: "Model", type: "text" },
+        { id: "itTools2", name : "name"   , label: "Name", type : "text"},
+        { id: "itTools6", name : "model"   , label : "Model", type : "text"},
         { id: "itTools3", name: "condition", label: "Condition", type: "text" },
         { id: "itTools4", name: "quantity", label: "Quantity", type: "number" }
     ],
@@ -160,8 +161,7 @@ const userFields = {
 };
 
 const activityLogFields = [
-    { id: "activity1", name: "user.name", label: "User", type: "text" },
-    { id: "activity2", name: "item.name", label: "Item", type: "text" },
+    { id: "activity1", name: "name", label: "User", type: "text" },
     { id: "activity3", name: "action", label: "Action", type: "text" },
     { id: "activity4", name: "actionDate", label: "Action Date", type: "datetime-local" },
     { id: "activity5", name: "remarks", label: "Remarks", type: "text" }

@@ -4,7 +4,7 @@ import FormActionButton from "../Button/FormActionButton";
 import ProductAddForm from "../Forms/ProductAddForm";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getFields } from "../../../Services/ProductService/config/fieldConfig";
+import { getFields } from "../../../Services/config/fieldConfig";
 
 export default function ItemModal({ open, onClose, fields = [], pagename = "",onSave}) {
     const [productData,setProductData]=useState([]);
@@ -33,8 +33,8 @@ export default function ItemModal({ open, onClose, fields = [], pagename = "",on
                 >
                     ×
                 </button>
-
-                <ProductAddForm fields={modalFields} pagename={pagename} setProductAdd={setProductData}/>              
+                {pagename === "ittools" || pagename === "cable" ?  <ProductAddForm fields={fields} pagename={pagename} setProductAdd={setProductData}/> : <ProductAddForm fields={modalFields} pagename={pagename} setProductAdd={setProductData}/> }
+                             
                 <FormActionButton onSave={saveProductData} onClose={onClose}/>
                  
             </div>

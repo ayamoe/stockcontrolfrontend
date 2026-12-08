@@ -32,24 +32,6 @@ export default function FixeAssetForm() {
                             <input type="date" />
                         </div>
 
-                        <div className="form-group">
-                            <label>Transfer Type</label>
-                            <select>
-                                <option value="">Select Type</option>
-                                <option>Department Transfer</option>
-                                <option>Employee Transfer</option>
-                                <option>Office Transfer</option>
-                                <option>Temporary Transfer</option>
-                            </select>
-                        </div>
-
-                        <div className="form-group full">
-                            <label>Reason</label>
-                            <input
-                                type="text"
-                                placeholder="Reason for transfer"
-                            />
-                        </div>
 
                     </div>
 
@@ -76,14 +58,6 @@ export default function FixeAssetForm() {
                             />
                         </div>
 
-                        <div className="form-group">
-                            <label>Location</label>
-                            <input
-                                type="text"
-                                placeholder="Current Location"
-                            />
-                        </div>
-
                     </div>
 
 
@@ -101,14 +75,6 @@ export default function FixeAssetForm() {
                             <input
                                 type="text"
                                 placeholder="New User"
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label>Location</label>
-                            <input
-                                type="text"
-                                placeholder="New Location"
                             />
                         </div>
 

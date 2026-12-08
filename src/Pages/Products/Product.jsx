@@ -6,7 +6,7 @@ import { useApp } from "../../App";
 import Table from "../../Components/Common/Table/Table";
 import AddItemButton from "../../Components/Common/Button/AddItemButton";
 import { setProducts } from "../../Services/ProductService/setProductService";
-import { getFields } from "../../Services/ProductService/config/fieldConfig";
+import { getFields } from "../../Services/config/fieldConfig";
 import Pagehead from "../../Components/Common/Table/PageHead";
 import { manualData } from "../manualdata";
 const USE_MANUAL_DATA = false;
@@ -17,6 +17,7 @@ export default function Product({ name }) {
     const [open, setOpen] = useState(false);
 
     const fields = getFields(name);
+    
     const getProduct = async () => {
         const data = await getProducts(token, pagesize, name);
 
