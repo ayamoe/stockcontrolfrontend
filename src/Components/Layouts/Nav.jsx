@@ -25,7 +25,7 @@ import {
     Speaker,
     Projector,
 } from "lucide-react";
-
+import "../../CSS/Layout.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../App";

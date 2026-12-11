@@ -165,22 +165,7 @@
 
 /* Action Buttons */
 
-.icon-btn {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    margin-right: 6px;
-    border: 1px solid #dfe3e8;
-    border-radius: 7px;
-    background: #fff;
-    color: #344054;
-    cursor: pointer;
-    font-size: 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-}
+
 
 .icon-btn:hover {
     background: #f0fdf0;

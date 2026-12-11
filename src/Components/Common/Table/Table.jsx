@@ -1,24 +1,59 @@
-
 import { useNavigate } from "react-router-dom";
-import "./Table.css";
-import AssetDetails from "../Forms/DetailForm";
+import "../../../CSS/table.css";
+import "../../../css/Layout.css";
 
 const getValue = (object, path) => {
+    if (!object || !path) return "";
+
     return path.split(".").reduce(
         (value, key) => value?.[key],
         object
     );
 };
 
-export default function Table({ data, pagename ,fields }) {
+export default function Table({
+    data = [],
+    pagename,
+    fields = []
+}) {
     const navigate = useNavigate();
-    
+
+    const isDirectItem =
+        pagename === "ittools" || pagename === "cable";
+
+    // Prevent undefined or invalid data
+    const safeData = Array.isArray(data)
+        ? data.filter(item => item != null)
+        : [];
+
+    // Get correct ID according to data structure
+    const getItemId = (item) => {
+        return isDirectItem
+            ? item?.id
+            : item?.item?.id;
+    };
+
+    // Get correct name
+    const getItemName = (item) => {
+        return isDirectItem
+            ? item?.name
+            : item?.item?.name;
+    };
+
+    // Get correct status
+    const getItemStatus = (item) => {
+        return isDirectItem
+            ? item?.status
+            : item?.item?.status;
+    };
+
     return (
         <div className="page-card table-card">
 
             <div className="card-head">
                 <h3>{pagename} Inventory</h3>
-                 <div className="toolbar">
+
+                <div className="toolbar">
                     <input
                         className="search"
                         type="text"
@@ -32,83 +67,131 @@ export default function Table({ data, pagename ,fields }) {
                         <option>Repair</option>
                         <option>Retired</option>
                     </select>
-
                 </div>
-
             </div>
+
             <div className="table-scroll">
-       
-            <table>
 
-                <thead>
-                    <tr>
+                <table>
 
-                        <th>ID</th>
-                        <th>Name</th>
-                        {fields.map((field) => (
-                            <th key={field.name}>
-                                {field.label}
-                            </th>
-                        ))}
-                         {pagename === "ittools" ? null :<th>Status</th>}
-                        <th>Details</th>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
 
-                    </tr>
-                </thead>
+                            {!isDirectItem && <th>Name</th>}
 
-                <tbody>
-
-                    {data.map((item) => (
-                        <tr key={pagename === "ittools" ? item.id : item.item.id}>
-
-
-                           { pagename === "ittools" ? <td>{item.id}</td> : <td>{item.item.id}</td>}
-                            
-                             {fields.map((field) => (
-
-                                <td key={field.name}>
-                                    {field.type === "checkbox"
-                                        ? (getValue(item, field.name) == null
-                                            ? ""
-                                            : getValue(item, field.name) ? "True" : "False")
-                                        : (getValue(item, field.name) ?? "")
-                                    }
-                                </td>
-                                
-
+                            {fields.map((field, index) => (
+                                <th key={field?.name ?? index}>
+                                    {field?.label}
+                                </th>
                             ))}
-                            {pagename === "ittools" ? null : <td>{item.item.status}</td>}
-                            <td>
 
-                                <button
-                                    className="icon-btn"
-                                    onClick={() =>
-                                        console.log("Edit", item.id)
-                                    }
-                                >
-                                    ✎
-                                </button>
+                            {!isDirectItem && <th>Status</th>}
 
-                                <button
-                                    className="icon-btn"
-                                    onClick={() =>
-                                        navigate("/details", {
-                                            state: { asset: item }
-                                        })
-                                    }
-                                >
-                                    Details
-                                </button>
-                            </td>
-
+                            <th>Details</th>
                         </tr>
+                    </thead>
 
-                    ))}
+                    <tbody>
 
-                </tbody>
+                        {safeData.length > 0 ? (
 
-            </table>
-                 
+                            safeData.map((item, index) => (
+
+                                <tr key={getItemId(item) ?? index}>
+
+                                    <td>
+                                        {getItemId(item) ?? ""}
+                                    </td>
+
+                                    {!isDirectItem && (
+                                        <td>
+                                            {getItemName(item) ?? ""}
+                                        </td>
+                                    )}
+
+                                    {fields.map((field, fieldIndex) => (
+
+                                        <td key={field?.name ?? fieldIndex}>
+
+                                            {field?.type === "checkbox"
+                                                ? (
+                                                    getValue(item, field.name) == null
+                                                        ? ""
+                                                        : getValue(item, field.name)
+                                                            ? "True"
+                                                            : "False"
+                                                )
+                                                : (
+                                                    getValue(item, field.name) ?? ""
+                                                )
+                                            }
+
+                                        </td>
+
+                                    ))}
+
+                                    {!isDirectItem && (
+                                        <td>
+                                            {getItemStatus(item) ?? ""}
+                                        </td>
+                                    )}
+
+                                    <td>
+
+                                        <button
+                                            className="icon-btn"
+                                            onClick={() =>
+                                                console.log(
+                                                    "Edit",
+                                                    getItemId(item),
+                                                    item
+                                                )
+                                            }
+                                        >
+                                            ✎
+                                        </button>
+
+                                        <button
+                                            className="icon-btn"
+                                            onClick={() =>
+                                                navigate("/details", {
+                                                    state: {
+                                                        asset: item
+                                                    }
+                                                })
+                                            }
+                                        >
+                                            Details
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            ))
+
+                        ) : (
+
+                            <tr>
+                                <td
+                                    colSpan={
+                                        2 +
+                                        fields.length +
+                                        (isDirectItem ? 0 : 2)
+                                    }
+                                    style={{ textAlign: "center" }}
+                                >
+                                    No Data Available
+                                </td>
+                            </tr>
+
+                        )}
+
+                    </tbody>
+
+                </table>
+
             </div>
         </div>
     );

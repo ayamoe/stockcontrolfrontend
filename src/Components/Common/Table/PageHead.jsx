@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../../Hooks/useAuth";
-import "./Pagehead.css"
+import "../../../CSS/pagehead.css";
 import { itemStatus } from "../../../Services/ItemStatusService/itemStatusService";
 import { useApp } from "../../../App";
 

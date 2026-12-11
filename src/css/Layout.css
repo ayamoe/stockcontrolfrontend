@@ -1,3 +1,4 @@
+
 /* =========================
    GLOBAL
 ========================= */
@@ -17,7 +18,6 @@ button {
     font-family: inherit;
 }
 
-
 /* =========================
    APP LAYOUT
 ========================= */
@@ -28,7 +28,6 @@ button {
     background: #f8fafc;
 }
 
-
 /* =========================
    SIDEBAR
 ========================= */
@@ -36,72 +35,57 @@ button {
 .sidebar {
     width: 250px;
     height: 100vh;
-
     position: fixed;
     left: 0;
     top: 0;
-
     display: flex;
     flex-direction: column;
-
     background: #0f172a;
     color: #ffffff;
-
     border-right: 1px solid #1e293b;
+    z-index: 1000;
+    transition: transform 0.3s ease;
 }
-
 
 /* =========================
    BRAND
 ========================= */
 
 .brand {
-    height: 75px;
-
+    height: 90px;
     display: flex;
     align-items: center;
-
     gap: 12px;
-
     padding: 15px 18px;
-
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #c1c8ce;
 }
 
 .brand-mark {
     width: 42px;
     height: 42px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #2563eb;
     color: white;
-
     border-radius: 9px;
-
     font-size: 14px;
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .brand h2 {
     margin: 0;
-
     font-size: 17px;
     line-height: 1.2;
 }
 
 .brand span {
     display: block;
-
     margin-top: 4px;
-
     color: #94a3b8;
-
     font-size: 11px;
 }
-
 
 /* =========================
    NAV
@@ -109,25 +93,18 @@ button {
 
 .nav {
     flex: 1;
-
     display: flex;
     flex-direction: column;
-
     gap: 5px;
-
     padding: 18px 14px;
-
     overflow-y: auto;
 }
 
 .nav-label {
     margin: 18px 10px 7px;
-
     color: #53f32b;
-
     font-size: 20px;
     font-weight: 700;
-
     letter-spacing: 1px;
 }
 
@@ -166,8 +143,6 @@ button {
     transform: scale(0.98);
 }
 
-/* Lucide Icons */
-
 .icon-item {
     width: 20px;
     height: 20px;
@@ -175,13 +150,9 @@ button {
     stroke-width: 1.8;
 }
 
-/* Menu Text */
-
 .nav-item span {
     padding-left: 0;
 }
-
-/* Arrow */
 
 .nav-arrow {
     margin-left: auto;
@@ -193,8 +164,6 @@ button {
     width: 16px;
     height: 16px;
 }
-
-/* Child Menu */
 
 .nav-children {
     display: flex;
@@ -209,8 +178,6 @@ button {
     padding: 10px 13px;
 }
 
-
-
 /* =========================
    SIDEBAR USER
 ========================= */
@@ -218,30 +185,21 @@ button {
 .sidebar-user {
     display: flex;
     align-items: center;
-
     gap: 10px;
-
     padding: 14px;
-
     border-top: 1px solid #1e293b;
 }
 
 .avatar {
     width: 36px;
     height: 36px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
-
     border-radius: 50%;
-
     background: #334155;
-
     color: #ffffff;
-
     font-size: 12px;
     font-weight: 700;
 }
@@ -253,30 +211,22 @@ button {
 
 .sidebar-user strong {
     display: block;
-
     color: #f8fafc;
-
     font-size: 13px;
 }
 
 .sidebar-user small {
     display: block;
-
     margin-top: 3px;
-
     color: #94a3b8;
-
     font-size: 11px;
 }
 
 #logoutBtn {
     border: 0;
     background: transparent;
-
     color: #94a3b8;
-
     font-size: 20px;
-
     cursor: pointer;
 }
 
@@ -284,87 +234,84 @@ button {
     color: #ffffff;
 }
 
-
 /* =========================
    MAIN
 ========================= */
 
 .main {
-    min-height: 180vh;
-
+    min-height: 100vh;
     margin-left: 250px;
-
     flex: 1;
-
     display: flex;
     flex-direction: column;
-
     min-width: 0;
 }
-
 
 /* =========================
    TOPBAR
 ========================= */
 
+
+/* TOPBAR */
+
 .topbar {
     height: 80px;
     min-height: 80px;
-
     position: fixed;
     top: 0;
     left: 250px;
     right: 0;
-
-    padding: 0 28px;
-
     display: flex;
     align-items: center;
-
-    background: #ffffff;
+    gap: 18px;
+    padding: 0 28px;
+    background: #fff;
     border-bottom: 1px solid #e5e7eb;
-
-}
-#menuBtn {
-    margin-right: 18px;
+    z-index: 900;
 }
 
-.icon-btn {
-    width: 38px;
-    height: 38px;
-
-    display: flex;
+.icon-btn {   
+    display: flexbox;
     align-items: center;
     justify-content: center;
-
-    border: 0;
-    border-radius: 8px;
-
-    background: transparent;
-
-    color: #475569;
-
+    flex-shrink: 0;
+    margin-left: 2px;
+    border: none;
+    border-radius: 9px;
+    background: #3a60ad;
+    color: white;
     font-size: 18px;
-
     cursor: pointer;
 }
 
-.icon-btn:hover {
-    background: #f1f5f9;
+#menuBtn {
+    margin: 0;
+}
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 
+.logo h6 {
+    margin: 0;
+    font-size: 19px;
+    color: rgb(226, 11, 11)
+}
 
-/* =========================
-   BREADCRUMB
-========================= */
-
+.logo svg {
+    width: 70px;
+    height: 70px;
+}
 .breadcrumb {
     display: flex;
     align-items: center;
-
     gap: 9px;
-
+    min-width: 0;
     font-size: 14px;
+    white-space: nowrap;
 }
 
 .breadcrumb span {
@@ -379,102 +326,83 @@ button {
     color: #1e293b;
 }
 
-
-/* =========================
-   TOP ACTIONS
-========================= */
-
 .top-actions {
     margin-left: auto;
-
     display: flex;
     align-items: center;
-
+    justify-content: flex-end;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .notification {
     position: relative;
+    margin: 0;
 }
 
 .notification i {
     width: 7px;
     height: 7px;
-
     position: absolute;
-
     top: 7px;
     right: 7px;
-
     border-radius: 50%;
-
     background: #ef4444;
-
-    border: 2px solid #ffffff;
+    border: 2px solid white;
 }
 
 .top-avatar {
     width: 36px;
     height: 36px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    flex-shrink: 0;
     border-radius: 50%;
-
     background: #2563eb;
-
-    color: #ffffff;
-
+    color: white;
     font-size: 12px;
     font-weight: 700;
 }
 
-
-/* =========================
-   CONTENT
-========================= */
+/* CONTENT */
 
 .content {
     flex: 1;
-
+    margin-top: 80px;
     padding: 24px;
-
-    background: #f8fafc;
+    min-width: 0;
 }
 
+/* TABLE RESPONSIVE */
 
-/* =========================
-   SCROLLBAR
-========================= */
-
-.nav::-webkit-scrollbar {
-    width: 5px;
+.table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
-.nav::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.nav::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 10px;
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
+/* TABLET */
 
 @media (max-width: 900px) {
-
     .sidebar {
-        width: 220px;
+        width: 250px;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
     }
 
     .main {
-        margin-left: 220px;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar {
+        left: 0;
+        right: 0;
+        padding: 0 16px;
     }
 
     .content {
@@ -482,54 +410,40 @@ button {
     }
 }
 
+/* MOBILE */
 
-@media (max-width: 700px) {
-
-    .sidebar {
-        width: 70px;
+@media (max-width: 600px) {
+    .topbar {
+        height: 60px;
+        min-height: 60px;
+        padding: 0 10px;
+        gap: 8px;
     }
 
-    .brand {
-        justify-content: center;
+    .icon-btn {
+        width: 40px;
+        height: 36px;
+    }
+
+    .breadcrumb {
+        flex: 1;
+        min-width: 0;
+        font-size: 12px;
+        gap: 5px;
+        overflow: hidden;
+    }
+
+    .top-actions {
+        gap: 8px;
+    }
+
+    .top-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .content {
+        margin-top: 60px;
         padding: 12px;
-    }
-
-    .brand > div:nth-child(2) {
-        display: none;
-    }
-
-    .nav {
-        padding: 15px 10px;
-    }
-
-    .nav-item {
-        justify-content: center;
-        padding: 11px;
-    }
-
-    .nav-item span {
-        margin: 0;
-    }
-
-    .nav-item {
-        font-size: 0;
-    }
-
-    .nav-label {
-        display: none;
-    }
-
-    .sidebar-user {
-        justify-content: center;
-        padding: 12px;
-    }
-
-    .sidebar-user > div:nth-child(2),
-    #logoutBtn {
-        display: none;
-    }
-
-    .main {
-        margin-left: 70px;
     }
 }

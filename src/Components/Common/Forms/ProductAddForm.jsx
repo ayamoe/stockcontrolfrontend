@@ -1,7 +1,7 @@
 
 import { useState } from "react";
-import "./form.css";
 
+import "../../../CSS/form.css";
 export default function ProductAddForm({
     fields,
     pagename,

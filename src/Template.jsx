@@ -1,6 +1,6 @@
     
-    import "./style.css"
-    
+
+     import "./style.css"
     import { useState } from "react"
     import Layout from "./Components/Layout/Layout"
 

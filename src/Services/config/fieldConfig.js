@@ -133,8 +133,8 @@ const categoryFields = {
     ],
 
     ittools: [
-        { id: "itTools1", name: "toolType", label: "Tool Type", type: "text" },
         { id: "itTools2", name : "name"   , label: "Name", type : "text"},
+        { id: "itTools1", name: "toolType", label: "Tool Type", type: "text" },       
         { id: "itTools6", name : "model"   , label : "Model", type : "text"},
         { id: "itTools3", name: "condition", label: "Condition", type: "text" },
         { id: "itTools4", name: "quantity", label: "Quantity", type: "number" }
@@ -143,7 +143,7 @@ const categoryFields = {
     cable: [
         { id: "cable1", name: "cableType", label: "Cable Type", type: "text" },
         { id: "cable2", name: "cableCategory", label: "Cable Category", type: "text" },
-        { id: "cable3", name: "length", label: "Length", type: "number" },
+        { id: "cable3", name: "length", label: "Length", type: "text" },
         { id: "cable4", name: "lengthUnit", label: "Length Unit", type: "text" },
         { id: "cable5", name: "connectorType", label: "Connector Type", type: "text" },
         { id: "cable6", name: "shielded", label: "Shielded", type: "checkbox" },

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import {authLogin} from "../Services/authService"
 import "./style.css"
 import { useAuth } from "../Hooks/useAuth";
-
+import StockLogo from "../assets/stocklogo";
 export default function login(){
     const [username,setUserName]=useState("");
     const [password,setPassword]=useState("");
@@ -28,7 +28,9 @@ export default function login(){
       <div className="login-card">
 
         <div className="login-title">
-          <h1>Stock Control</h1>
+          <h1>IT</h1>
+           <StockLogo/>
+          <h1>Fixed Asset && Stock Control</h1>
           <p>Sign in to your account</p>
         </div>
 

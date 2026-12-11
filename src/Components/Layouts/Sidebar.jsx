@@ -1,19 +1,26 @@
 import Nav from "./Nav";
 import { useNavigate } from "react-router-dom";
 
-import "./Layout.css"
+import "../../CSS/Layout.css";
 import { useAuth } from "../../Hooks/useAuth";
+
+import StockLogo from "../../assets/stocklogo";
 export default function Sidebar(){
     const {logout}=useAuth();
     const navigate=useNavigate();
     const handleLogout = () => {
     logout();
-    navigate("/");
+    navigate("/login");
 };
     return (
                  <aside className="sidebar">
-                    <div className="brand">
-                       <div className="brand-mark">SC</div>
+                     <div className="brand">
+                        <div className="logo">
+                            <StockLogo/>   
+                           
+                        </div>
+                                          
+                            
                             <div>
                                 <h2>StockControl</h2>
                                 <span>IT Inventory System</span>

@@ -1,6 +1,6 @@
-
+import "../../../css/DetailForm.css"
 import { useLocation, useNavigate } from "react-router-dom";
-import './DetailForm.css'
+
 export default function AssetDetails() {
     const location = useLocation();
     const navigate = useNavigate();

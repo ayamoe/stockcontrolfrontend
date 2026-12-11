@@ -26,7 +26,7 @@ export function useApp(){
 export const queryClient = new QueryClient();
 const router = createBrowserRouter([
    {
-    path: "/",
+    path: "/login",
     element: <Login />,
   },
  {

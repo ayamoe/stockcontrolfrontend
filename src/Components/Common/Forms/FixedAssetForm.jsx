@@ -1,5 +1,5 @@
 import FormActionButton from "../Button/FormActionButton";
-import "./AssetTransfer.css";
+import "./AssetTransfer.css"
 import { useNavigate } from "react-router-dom";
 export default function FixeAssetForm() {
     const navigate=useNavigate(
