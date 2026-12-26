@@ -57,6 +57,7 @@
 }
 
 .product-fields input,
+.form-group input,
 .product-fields select {
     width: 100%;
     height: 38px;
@@ -71,6 +72,7 @@
 }
 
 .product-fields input:focus,
+.form-group input,
 .product-fields select:focus {
     border-color: #4f6ef7;
 }

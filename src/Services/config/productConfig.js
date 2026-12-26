@@ -34,7 +34,7 @@ const productConfig = {
             graphic: row.graphic,
             type: row.type,
             macAddress: row.macAddress,
-            screenSize: Number(row.screenSize)
+            screenSize: row.screenSize
         })
     },
 
@@ -55,7 +55,7 @@ const productConfig = {
         endpoint: "/products/monitor",
         fields: (row) => ({
             assetId: row.assetId,
-            screenSize: Number(row.screenSize),
+            screenSize: row.screenSize,
             resolution: row.resolution,
             port: row.port
         })

@@ -10,6 +10,7 @@ export default function TopBar(){
                            <div className="top-actions">
                              <button className="icon-btn notification" title="Notifications">🔔<i></i></button>
                              <div className="top-avatar">IT</div>
+                            
                           </div>
                     </header>
                 </>

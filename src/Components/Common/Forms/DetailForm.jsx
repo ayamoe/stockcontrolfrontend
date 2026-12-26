@@ -1,19 +1,23 @@
 import "../../../css/DetailForm.css"
 import { useLocation, useNavigate } from "react-router-dom";
+import AddItemButton from "../Button/AddItemButton";
 
 export default function AssetDetails() {
     const location = useLocation();
     const navigate = useNavigate();
 
     const asset = location.state?.asset;
-
+    const assign = location.state?.assign;
+     console.log(asset);
     if (!asset) {
         return <h3>Asset Not Found</h3>;
     }
 
     return (
         <div className="page-card">
-
+          {assign && <AddItemButton onOpen={()=>(navigate("/assignmentform",{
+            state : ""
+           }))} BtnName="Assign From"/> }
             <h2>Asset Details</h2>
 
             <div className="details-grid">
@@ -34,8 +38,14 @@ export default function AssetDetails() {
                                         ([subKey, subValue]) => (
                                             <p key={subKey}>
                                                 <strong>{subKey}:</strong>{" "}
-                                                {subValue ?? "-"}
+                                                {Array.isArray(subValue)
+                                                    ? subValue.map(item => item.name ).join(" / ")
+                                                    : typeof subValue === "object" && subValue !== null
+                                                        ? subValue.name
+                                                        : subValue ?? "-"
+                                                }
                                             </p>
+                                            
                                         )
                                     )}
                                 </div>

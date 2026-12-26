@@ -154,9 +154,12 @@ const categoryFields = {
 
 const userFields = {
     user: [
+        
         { id: "user1", name: "name", label: "Name", type: "text" },
-        { id: "user2", name: "username", label: "Username", type: "text" },
-        { id: "user3", name: "role.name", label: "Role", type: "text" }
+        { id: "user3", name: "username", label: "Username", type: "text" },
+        { id: "user2", name: "password", label : "Password" ,type : "text"},
+        { id: "user4", name: "role.name", label: "Role", type: "text" },
+        
     ]
 };
 
@@ -178,6 +181,11 @@ const assignmentFields = [
     { id: "assignment8", name: "receiveUser", label: "Receive User", type: "text" },
     { id: "assignment9", name: "remarks", label: "Remarks", type: "text" }
 ];
+const departmentFields = [
+    {id : "dept1", name : "id", label : "Id" ,type : "text"},
+    {id : "dept2", name : "name", label : "Name", type: "text"},
+    {id : "dept3", name : "location", label : "Location" , type : "text"}
+]
 
 export const getFields = (pagename) => {
     if (pagename === "items") {
@@ -194,6 +202,9 @@ export const getFields = (pagename) => {
 
     if (pagename === "assignment" || pagename === "assignmenttable") {
         return assignmentFields;
+    }
+    if (pagename === "department" || pagename === "departmenttable"){
+        return departmentFields;
     }
 
     return [

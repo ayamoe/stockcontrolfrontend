@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { Form, useNavigate } from "react-router-dom";
 import "../../../CSS/table.css";
 import "../../../css/Layout.css";
+import { useAuth } from "../../../Hooks/useAuth";
 
 const getValue = (object, path) => {
     if (!object || !path) return "";
@@ -14,9 +15,12 @@ const getValue = (object, path) => {
 export default function Table({
     data = [],
     pagename,
-    fields = []
+    fields = [],
+    assignItem,
+    onEdit
 }) {
     const navigate = useNavigate();
+    const {currentUser}= useAuth();
 
     const isDirectItem =
         pagename === "ittools" || pagename === "cable";
@@ -46,6 +50,9 @@ export default function Table({
             ? item?.status
             : item?.item?.status;
     };
+    const hasPermission = (permission) => {
+    return currentUser?.permissions?.includes(permission) ?? false;
+};
 
     return (
         <div className="page-card table-card">
@@ -138,26 +145,22 @@ export default function Table({
                                     )}
 
                                     <td>
-
-                                        <button
-                                            className="icon-btn"
-                                            onClick={() =>
-                                                console.log(
-                                                    "Edit",
-                                                    getItemId(item),
-                                                    item
-                                                )
-                                            }
-                                        >
-                                            ✎
-                                        </button>
+                                        {hasPermission("PRODUCT_UPDATE") && (
+                                            <button
+                                                className="icon-btn"
+                                                onClick={() => onEdit(item)}
+                                            >
+                                                ✎
+                                            </button>
+                                        )}
 
                                         <button
                                             className="icon-btn"
                                             onClick={() =>
                                                 navigate("/details", {
                                                     state: {
-                                                        asset: item
+                                                        asset: item,
+                                                        assign : assignItem,
                                                     }
                                                 })
                                             }

@@ -29,9 +29,10 @@ import "../../CSS/Layout.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../App";
+import { useAuth } from "../../Hooks/useAuth";
 
 export default function Nav() {
-
+    const {currentUser}=useAuth();
     const navigate = useNavigate();
     const { setPageheader } = useApp();
 
@@ -60,7 +61,7 @@ export default function Nav() {
             <button
                 className="nav-item"
                 onClick={() => {
-                    goTo("/dashboard");
+                    goTo("/");
                     setPageheader("dashboard");
                 }}
             >
@@ -227,7 +228,7 @@ export default function Nav() {
 
                     <button
                         className="nav-item nav-child"
-                        onClick={() => goTo("/soundsystem")}
+                        onClick={() => goTo("/")}
                     >
                         <Speaker className="icon-item" />
                         <span>Sound System</span>
@@ -235,7 +236,7 @@ export default function Nav() {
 
                     <button
                         className="nav-item nav-child"
-                        onClick={() => goTo("/projector")}
+                        onClick={() => goTo("/")}
                     >
                         <Projector className="icon-item" />
                         <span>Projector</span>
@@ -327,39 +328,52 @@ export default function Nav() {
 
 
             {/* SYSTEM */}
-            <div className="nav-label">SYSTEM</div>
+            
 
-            <button
-                className="nav-item"
-                onClick={() => goTo("/users")}
-            >
-                <Users className="icon-item" />
-                <span>Users</span>
-            </button>
+            {["ADMIN", "Manager"].includes(currentUser?.role) && (
+                <div>
+                    <div className="nav-label">SYSTEM</div>
 
-            <button
-                className="nav-item"
-                onClick={() => goTo("/useractivity")}
-            >
-                <History className="icon-item" />
-                <span>User Activity</span>
-            </button>
+                        <button
+                            className="nav-item"
+                            onClick={() => goTo("/users")}
+                        >
+                            <Users className="icon-item" />
+                            <span>Users</span>
+                        </button>
+                        <button
+                            className="nav-item"
+                            onClick={() => goTo("/department")}
+                        >
+                            <Users className="icon-item" />
+                            <span>Department</span>
+                        </button>
 
-            <button
-                className="nav-item"
-                onClick={() => goTo("/reports")}
-            >
-                <FileBarChart className="icon-item" />
-                <span>Reports</span>
-            </button>
+                        <button
+                            className="nav-item"
+                            onClick={() => goTo("/useractivity")}
+                        >
+                            <History className="icon-item" />
+                            <span>User Activity</span>
+                        </button>
 
-            <button
-                className="nav-item"
-                onClick={() => goTo("/settings")}
-            >
-                <Settings className="icon-item" />
-                <span>Settings</span>
-            </button>
+                        <button
+                            className="nav-item"
+                            onClick={() => goTo("/reports")}
+                        >
+                            <FileBarChart className="icon-item" />
+                            <span>Reports</span>
+                        </button>
+                        <button
+                            className="nav-item"
+                            onClick={() => goTo("/settings")}
+                        >
+                            <Settings className="icon-item" />
+                            <span>Settings</span>
+                        </button>
+                </div>
+            
+        )}
 
         </nav>
     );

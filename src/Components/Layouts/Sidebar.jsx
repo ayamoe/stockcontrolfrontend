@@ -6,8 +6,10 @@ import { useAuth } from "../../Hooks/useAuth";
 
 import StockLogo from "../../assets/stocklogo";
 export default function Sidebar(){
-    const {logout}=useAuth();
+    const {logout,currentUser}=useAuth();
+    console.log(currentUser)
     const navigate=useNavigate();
+  
     const handleLogout = () => {
     logout();
     navigate("/login");
@@ -32,8 +34,8 @@ export default function Sidebar(){
                     <div className="sidebar-user">
                         <div className="avatar">AD</div>
                     <div>
-                        <strong>Admin User</strong>
-                        <small>Administrator</small>
+                        <strong>{currentUser.name}</strong>
+                        <small>{currentUser.role}</small>
                     </div>
                         <button id="logoutBtn" title="Logout" onClick={handleLogout}>↪</button>
                     </div>

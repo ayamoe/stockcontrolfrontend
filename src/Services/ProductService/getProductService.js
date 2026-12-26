@@ -1,6 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const getProducts = async (token, pagedata, endpoint) => {
+    console.log(endpoint)
     const response = await fetch(
         `${API_URL}/products/${endpoint}?page=${pagedata.page}&size=${pagedata.size}`,
         {
@@ -22,3 +23,4 @@ export const getProducts = async (token, pagedata, endpoint) => {
 
     return text ? JSON.parse(text) : null;
 };
+    

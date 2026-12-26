@@ -15,9 +15,8 @@ export default function login(){
           const data= await authLogin(username,password);
            
             localStorage.setItem("token",data.token);
-            login(data.token);
-            console.log(data.token);
-            navigate("/dashboard");
+            login(data);
+            navigate("/");
         }catch(error){
             console.error(error);
             alert(error.message);

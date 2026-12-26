@@ -15,8 +15,11 @@ import FixeAssetForm from "./Components/Common/Forms/FixedAssetForm";
 import UserList from "./Pages/Users/UserList";
 import Product from "./Pages/Products/Product";
 import ActivityLog from "./Pages/StockActivity/Activity/ActivityLog";
-import RoleManagement from "./Pages/Settings/role-management-react-ui/RoleManagement";
+import RoleManagement from "./Pages/Settings/RoleManagement";
 import AssetDetails from "./Components/Common/Forms/DetailForm";
+import UserActivity from "./Pages/Users/UserActivity";
+import Reports from "./Pages/Reports/Reports";
+import Department from "./Pages/Users/Department";
 
 
 const AppContext = createContext();
@@ -44,7 +47,7 @@ const router = createBrowserRouter([
             element : <Product name = "nvrdvr"/>
           },
           {
-            path: "/dashboard",
+            path: "/",
             element: <Dashboard />,
           },
           {
@@ -127,6 +130,18 @@ const router = createBrowserRouter([
           },{
             path : "/details",
             element : <AssetDetails/>
+          },
+          {
+            path : "/department",
+            element : <Department/>
+          },
+          {
+            path : "/useractivity",
+            element : <UserActivity/>
+          },
+          {
+            path : "/reports",
+            element : <Reports/>
           }
         ],
       },
