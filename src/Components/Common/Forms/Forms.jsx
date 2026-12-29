@@ -75,10 +75,8 @@ export default function Forms({
                                     }
                                 >
                                     <option value="Available">Available</option>
-                                    <option value="Damage">Damage</option>
                                     <option value="Assigned">Assigned</option>
                                     <option value="Repair">Repair</option>
-                                    <option value="Retired">Retired</option>
                                 </select>
                             ) : field.type === "checkbox" ? (
                                 <input

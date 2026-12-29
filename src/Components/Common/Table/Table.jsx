@@ -17,13 +17,14 @@ export default function Table({
     pagename,
     fields = [],
     assignItem,
-    onEdit
+    onEdit,
+    edit
 }) {
     const navigate = useNavigate();
     const {currentUser}= useAuth();
 
     const isDirectItem =
-        pagename === "ittools" || pagename === "cable";
+        pagename === "ittools" || pagename === "cable" || pagename === "Assignment";
 
     // Prevent undefined or invalid data
     const safeData = Array.isArray(data)
@@ -72,7 +73,6 @@ export default function Table({
                         <option>Available</option>
                         <option>Assigned</option>
                         <option>Repair</option>
-                        <option>Retired</option>
                     </select>
                 </div>
             </div>
@@ -145,7 +145,7 @@ export default function Table({
                                     )}
 
                                     <td>
-                                        {hasPermission("PRODUCT_UPDATE") && (
+                                        { edit && hasPermission("PRODUCT_UPDATE") && (
                                             <button
                                                 className="icon-btn"
                                                 onClick={() => onEdit(item)}

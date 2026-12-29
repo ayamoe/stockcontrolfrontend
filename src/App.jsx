@@ -17,9 +17,10 @@ import Product from "./Pages/Products/Product";
 import ActivityLog from "./Pages/StockActivity/Activity/ActivityLog";
 import RoleManagement from "./Pages/Settings/RoleManagement";
 import AssetDetails from "./Components/Common/Forms/DetailForm";
-import UserActivity from "./Pages/Users/UserActivity";
+import UserActivity from "./Pages/Users/AssetMaintenance";
 import Reports from "./Pages/Reports/Reports";
 import Department from "./Pages/Users/Department";
+import { Toaster } from "react-hot-toast";
 
 
 const AppContext = createContext();
@@ -161,6 +162,13 @@ export default function App(){
           <AppContext.Provider value={{mode,setMode,pagesize,setPageSize,pagename,setPageName}}>
             <QueryClientProvider client={queryClient}>
                           <RouterProvider router={router}/>
+                          <Toaster
+                              position="top-right"
+                              reverseOrder={false}
+                              toastOptions={{
+                                  duration: 3000
+                              }}
+                          />
             </QueryClientProvider>
             <ItemModal/>
          </AppContext.Provider>

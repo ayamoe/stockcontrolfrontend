@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
     createDepartment,
@@ -7,9 +6,9 @@ import {
 import { useAuth } from "../../Hooks/useAuth";
 import CommonModal from "../../Components/Common/Modal/CommonModal";
 import AddItemButton from "../../Components/Common/Button/AddItemButton";
+import "../../css/department.css"
 export default function Department() {
     const { token } = useAuth();
-
     const [dept, setDept] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [formData, setFormData] = useState({
@@ -17,11 +16,11 @@ export default function Department() {
         location: ""
     });
 
-    // Fetch Department
     const fetchDept = async () => {
         try {
             const response = await getDepartment(token);
-            setDept(response);
+            const departments = response?.content ?? response?.data ?? response;
+            setDept(Array.isArray(departments) ? departments : []);
         } catch (error) {
             console.error("Department fetch failed:", error);
         }
@@ -31,36 +30,23 @@ export default function Department() {
         if (token) fetchDept();
     }, [token]);
 
-    // Handle Input
     const handleChange = (e) => {
         const { name, value } = e.target;
-
         setFormData(prev => ({
             ...prev,
             [name]: value
         }));
     };
 
-    // Create Department
     const addDept = async (e) => {
         e.preventDefault();
 
         try {
-            await createDepartment(
-                token,
-                formData.name,
-                formData.location
-            );
-
+            await createDepartment(token, formData.name, formData.location);
             await fetchDept();
 
-            setFormData({
-                name: "",
-                location: ""    
-            });
-
+            setFormData({ name: "", location: "" });
             setShowModal(false);
-
         } catch (error) {
             console.error("Department creation failed:", error);
         }
@@ -68,41 +54,54 @@ export default function Department() {
 
     return (
         <div className="department-page">
+            <div className="department-header">
+                <div>
+                    <h2>Departments</h2>
+                    <p>Manage your organization departments</p>
+                </div>
+                <AddItemButton
+                    onOpen={() => setShowModal(true)}
+                    BtnName="Department"
+                />
+            </div>
 
-            {/* Department Table */}
-            <table>
-                <thead>
-                    <tr>
-                        {dept.length > 0 &&
-                            Object.keys(dept[0]).map(key => (
-                                <th key={key}>{key}</th>
-                            ))
-                        }
-                    </tr>
-                </thead>
+            <div className="department-grid">
+                {dept.length > 0 ? (
+                    dept.map((item) => (
+                        <div className="department-card" key={item.id}>
+                            <div className="department-icon">
+                                <span>🏢</span>
+                            </div>
 
-                <tbody>
-                    {dept.map(item => (
-                        <tr key={item.id}>
-                            {Object.entries(item).map(([key, value]) => (
-                                <td key={key}>{value ?? "-"}</td>
-                            ))}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+                            <div className="department-info">
+                                <h3>{item.name || "-"}</h3>
+                                <p>
+                                    <span>📍</span>
+                                    {item.location || "No Location"}
+                                </p>
+                            </div>
 
-                {/* Common Modal */}
-                <CommonModal
+                            <div className="department-id">
+                                Department ID: {item.id}
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div className="empty-department">
+                        <h3>No Departments Found</h3>
+                        <p>Create your first department.</p>
+                    </div>
+                )}
+            </div>
+
+            <CommonModal
                 show={showModal}
                 title="Create Department"
                 value={formData}
                 onChange={handleChange}
                 onSubmit={addDept}
                 onClose={() => setShowModal(false)}
-               />
-               <AddItemButton onOpen={()=>setShowModal(true)} BtnName="Department"/>
-
+            />
         </div>
     );
 }

@@ -21,7 +21,7 @@ export default function ActivityLog(){
     },[token])
     return(
         <div>
-            <Table data={product} fields={fields} pagename="activitylog" assignItem={false} />
+            <Table data={product} fields={fields} pagename="activitylog" assignItem={false} edit={false} />
           
         </div>
     )

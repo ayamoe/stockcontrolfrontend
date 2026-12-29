@@ -172,12 +172,12 @@ const activityLogFields = [
 
 const assignmentFields = [
     { id: "assignment1", name: "item.name", label: "Item", type: "text" },
-    { id: "assignment2", name: "user.name", label: "User", type: "text" },
+    { id: "assignment2", name: "users.name", label: "CreateUser", type: "text" },
     { id: "assignment3", name: "quantity", label: "Quantity", type: "number" },
-    { id: "assignment4", name: "fromDept.name", label: "From Department", type: "text" },
-    { id: "assignment5", name: "toDept.name", label: "To Department", type: "text" },
-    { id: "assignment6", name: "assignmentDate", label: "Assignment Date", type: "date" },
-    { id: "assignment7", name: "currentUser", label: "Current User", type: "text" },
+    { id: "assignment4", name: "fromdepartment.name", label: "From Department", type: "text" },
+    { id: "assignment5", name: "toDepartment.name", label: "To Department", type: "text" },
+    { id: "assignment6", name: "date", label: "Assignment Date", type: "date" },
+    { id: "assignment7", name: "transferUser", label: "Current User", type: "text" },
     { id: "assignment8", name: "receiveUser", label: "Receive User", type: "text" },
     { id: "assignment9", name: "remarks", label: "Remarks", type: "text" }
 ];

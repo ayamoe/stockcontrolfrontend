@@ -1,18 +1,16 @@
-
 import { useEffect, useState } from "react";
 import {
     addUsers,
     getUsers
 } from "../../Services/ProductService/getUserService";
-
 import { useAuth } from "../../Hooks/useAuth";
 import AddItemButton from "../../Components/Common/Button/AddItemButton";
 import CommonModal from "../../Components/Common/Modal/CommonModal";
 import "../../css/form.css";
+import "../../css/UserList.css";
 import { useNavigate } from "react-router-dom";
 
 export default function UserList() {
-
     const navigate = useNavigate();
     const { token } = useAuth();
 
@@ -26,56 +24,45 @@ export default function UserList() {
         role: ""
     });
 
-    // Fetch Users
     const fetchUsers = async () => {
         try {
             const response = await getUsers(token, "users");
-            setUser(response);
+            const data = response?.content ?? response?.data ?? response;
+            setUser(Array.isArray(data) ? data : []);
         } catch (error) {
             console.error("Fetch Users Error:", error);
         }
     };
 
     useEffect(() => {
-        if (token) {
-            fetchUsers();
-        }
+        if (token) fetchUsers();
     }, [token]);
 
-    // Handle Input Change
     const handleChange = (e) => {
         const { name, value } = e.target;
-
         setUsers(prev => ({
             ...prev,
             [name]: value
         }));
     };
 
-    // Save User
     const saveUser = async (e) => {
         e.preventDefault();
-
         try {
             await addUsers(token, users);
-
             await fetchUsers();
-
             setUsers({
                 name: "",
                 username: "",
                 password: "",
                 role: ""
             });
-
             setOpen(false);
-
         } catch (error) {
             console.error("Save User Error:", error);
         }
     };
 
-    // Close Modal
     const closeModal = () => {
         setUsers({
             name: "",
@@ -83,86 +70,66 @@ export default function UserList() {
             password: "",
             role: ""
         });
-
         setOpen(false);
     };
 
-
-
-    const tableKeys = user.length > 0
-        ? Object.keys(user[0])
-        : [];
-
     return (
-        <div>
+        <div className="user-page">
+            <div className="user-header">
+                <div>
+                    <h2>User Management</h2>
+                    <p>Manage system users and their roles</p>
+                </div>
+                <AddItemButton
+                    onOpen={() => setOpen(true)}
+                    BtnName="User"
+                />
+            </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Id</th>
+             <div className="user-grid">
+                {user.length > 0 ? (
+                    user.map(item => (
+                        <div className="user-card" key={item.id}>
+                            <div className="user-card-top">
+                                <div className="user-avatar">
+                                    {item.name?.charAt(0)?.toUpperCase() || "U"}
+                                </div>
 
-                        {tableKeys
-                            .filter(key => key !== "id")
-                            .map(key => (
-                                <th key={key}>
-                                    {key.charAt(0).toUpperCase() + key.slice(1)}
-                                </th>
-                            ))}
+                                <span className="user-role">
+                                    {typeof item.role === "object"
+                                        ? item.role?.name || "User"
+                                        : item.role || "User"}
+                                </span>
+                            </div>
 
-                        <th>Detail</th>
-                    </tr>
-                </thead>
+                            <div className="user-info">
+                                <h3>{item.name || "Unknown User"}</h3>
+                                <p>@{item.username || "-"}</p>
+                            </div>
 
-                <tbody>
-                    {user.map(item => (
-                        <tr key={item.id}>
-
-                            <td>{item.id}</td>
-
-                            {tableKeys
-                                .filter(key => key !== "id")
-                                .map(key => (
-                                    <td key={key}>
-                                        {typeof item[key] === "object"
-                                            ? item[key]?.name ?? "-"
-                                            : item[key] ?? "-"
-                                        }
-                                    </td>
-                                ))}
-
-                            <td>
-                                <button
-                                    className="icon-btn"
-                                    onClick={() => {
-                                        console.log("Edit User:", item);
-                                    }}
-                                >
-                                    ✎
-                                </button>
+                            <div className="user-card-footer">
+                                <span>User ID: {item.id}</span>
 
                                 <button
                                     className="icon-btn"
                                     onClick={() =>
                                         navigate("/details", {
-                                            state: {
-                                                asset: item
-                                            }
+                                            state: { asset: item }
                                         })
                                     }
                                 >
                                     Details
                                 </button>
-                            </td>
-
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-
-            <AddItemButton
-                onOpen={() => setOpen(true)}
-                BtnName="User"
-            />
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div className="user-empty">
+                        <h3>No Users Found</h3>
+                        <p>Add a new user to get started.</p>
+                    </div>
+                )}
+            </div>
 
             <CommonModal
                 show={open}
@@ -172,7 +139,6 @@ export default function UserList() {
                 onSubmit={saveUser}
                 onClose={closeModal}
             />
-
         </div>
     );
 }

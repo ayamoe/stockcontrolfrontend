@@ -15,5 +15,6 @@ export const getRole = async(token) => {
     if(!response.ok){
         throw new Error(data.message || "Failed to get products");
     }
+    console.log(data)
     return data;
 }
