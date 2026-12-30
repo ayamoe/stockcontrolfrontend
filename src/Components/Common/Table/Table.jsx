@@ -18,13 +18,13 @@ export default function Table({
     fields = [],
     assignItem,
     onEdit,
-    edit
+    edit,
+    isDirectItem
 }) {
     const navigate = useNavigate();
     const {currentUser}= useAuth();
 
-    const isDirectItem =
-        pagename === "ittools" || pagename === "cable" || pagename === "Assignment";
+    
 
     // Prevent undefined or invalid data
     const safeData = Array.isArray(data)
@@ -67,7 +67,6 @@ export default function Table({
                         type="text"
                         placeholder="Search..."
                     />
-
                     <select className="filter">
                         <option>All Status</option>
                         <option>Available</option>

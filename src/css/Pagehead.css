@@ -2,12 +2,12 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px;
 }
 
 .stat {
-  background: var(--card, #82ec74);
+  background: var(--card, #96aae8);
   border: 1px solid salmon;
   border-radius: 10px;
   padding: 20px;

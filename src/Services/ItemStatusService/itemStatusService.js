@@ -1,18 +1,11 @@
-const API_URL = import.meta.env.VITE_API_URL;
 
-export const itemStatus = async (token) => {
-    const response = await fetch(`${API_URL}/products/items/status`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
+import api from "../api";
+
+export const itemStatus = async () => {
+    const data = await api("/products/items/status", {
+        method: "GET"
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.message || "Failed to get item status");
-    }
-    console.log(data)
+    console.log(data);
     return data;
 };

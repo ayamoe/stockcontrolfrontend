@@ -18,7 +18,7 @@ export default function AssignmentHistory() {
         try {
             setLoading(true);
 
-            const response = await getAssignment(token);
+            const response = await getAssignment();
 
             setProduct(response.content || []);
             setTotalPages(response.totalPages || 0);

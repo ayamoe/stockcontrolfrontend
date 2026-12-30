@@ -8,7 +8,7 @@ import { getAssignment, getAssignmentById, setAssignment } from "../../../Servic
 import { useAuth } from "../../../Hooks/useAuth";
 
 export default function FixeAssetForm() {
-    const { token,currentUser } = useAuth();
+    const { currentUser,token } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
     const asset = location.state?.asset;
@@ -27,7 +27,7 @@ export default function FixeAssetForm() {
     const loadData = async () => {
         try {
             // Load departments
-            const deptResponse = await getDepartment(token);
+            const deptResponse = await getDepartment();
 
             setDept(
                 deptResponse?.content ||
@@ -44,7 +44,7 @@ export default function FixeAssetForm() {
                 console.log("Loading Assignment History:", lastAssignId);
 
                 const response = await getAssignmentById(
-                    token,
+        
                     lastAssignId
                 );
 
@@ -67,7 +67,7 @@ export default function FixeAssetForm() {
     if (token && asset) {
         loadData();
     }
-}, [token, asset]);
+}, [ asset]);
 
     const handleAssignment = async () => {
         if (!fromDeptId || !toDeptId || !date || !transferUser || !receiveUser) {
@@ -75,10 +75,7 @@ export default function FixeAssetForm() {
             return;
         }
 
-        if (fromDeptId === toDeptId) {
-            alert("Transfer From and Transfer To departments must be different");
-            return;
-        }
+        
 
         try {
             setLoading(true);

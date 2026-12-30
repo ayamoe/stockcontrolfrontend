@@ -41,11 +41,11 @@ const router = createBrowserRouter([
         children: [
           {
             path : "/pabx",
-            element : <Product name="pabx"/>
+            element : <Product name="pabx" pagehead={true}/>
           },
           {
             path : "/nvrdvr",
-            element : <Product name = "nvrdvr"/>
+            element : <Product name = "nvrdvr" pagehead={true}/>
           },
           {
             path: "/",
@@ -53,23 +53,23 @@ const router = createBrowserRouter([
           },
           {
             path: "/printer",
-            element: <Product name="printer" />,
+            element: <Product name="printer" pagehead={true}/>,
           },
           {
             path: "/cctv",
-            element: <Product name="cctv" />,
+            element: <Product name="cctv" pagehead={true} />,
           },
           {
             path: "/item",
-            element: <Product name="item" />,
+            element: <Product name="item"  />,
           },
           {
             path: "/ups",
-            element: <Product name="ups" />,
+            element: <Product name="ups" pagehead={true} />,
           },
           {
             path: "/accessories",
-            element: <Product name="accessory"/>
+            element: <Product name="accessory" pagehead={false} />
           },
           {
             path: "/assignmenttable",
@@ -81,23 +81,23 @@ const router = createBrowserRouter([
           },
           {
             path: "/computer",
-            element : <Product name="computer"/>
+            element : <Product name="computer" pagehead={true}/>
           },
           {
             path: "/monitor",
-            element: <Product name="monitor" />,
+            element: <Product name="monitor" pagehead={true} />,
           },
           {
             path: "/networkdevice",
-            element : <Product name="networkdevice"/>
+            element : <Product name="networkdevice" pagehead={true}/>
           },
           {
             path : "/mobiledevice",
-            element : <Product name="mobiledevice"/>
+            element : <Product name="mobiledevice" pagehead={true}/>
           },
           {
             path : "/tv",
-            element : <Product name="tv"/>
+            element : <Product name="tv" pagehead={true}/>
           },{
             path : "/storageDevice",
             element : <Product name="storagedevice"/>
@@ -113,7 +113,7 @@ const router = createBrowserRouter([
           },
           {
             path : "/server",
-            element : <Product name="server"/>
+            element : <Product name="server" pagehead={true}/>
           },{
             path : "/tools",
             element : <Product name="ittools"/>

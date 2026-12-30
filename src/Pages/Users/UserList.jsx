@@ -26,7 +26,7 @@ export default function UserList() {
 
     const fetchUsers = async () => {
         try {
-            const response = await getUsers(token, "users");
+            const response = await getUsers( "users");
             const data = response?.content ?? response?.data ?? response;
             setUser(Array.isArray(data) ? data : []);
         } catch (error) {

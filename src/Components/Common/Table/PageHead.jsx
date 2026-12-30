@@ -1,73 +1,103 @@
+
 import { useEffect, useState } from "react";
 import { useAuth } from "../../../Hooks/useAuth";
 import "../../../CSS/pagehead.css";
 import { itemStatus } from "../../../Services/ItemStatusService/itemStatusService";
 import { useApp } from "../../../App";
 
-export default function Pagehead({pagename}){
-    const {token}= useAuth();
-    const {mode}=useApp()
-    const [pageHeadData,setPageHeadData]=useState([]);
+export default function Pagehead({ pagename }) {
+    const { token } = useAuth();
+    const { mode } = useApp();
 
-     useEffect(() => {
-    const getItemStatus = async () => {
-        const response = await itemStatus(token);
+    const [pageHeadData, setPageHeadData] = useState([]);
 
-        setPageHeadData(
-            response.filter(item => item[0] === pagename.toUpperCase())
-        );
+    useEffect(() => {
+        const getItemStatus = async () => {
+            const response = await itemStatus(token);
+
+            setPageHeadData(
+                response.filter(
+                    item => item[0] === pagename.toUpperCase()
+                )
+            );
+        };
+
+        getItemStatus();
+    }, [pagename, mode, token]);
+
+    // Status data
+    const statusConfig = [
+        {
+            label: "Total Items",
+            status: null,
+            icon: "📦"
+        },
+        {
+            label: "Available",
+            status: "Available",
+            icon: "✓"
+        },
+        {
+            label: "Assigned",
+            status: "Assigned",
+            icon: "↗"
+        },
+        {
+            label: "Repair",
+            status: "Repair",
+            icon: "🔧"
+        },
+        {
+            label: "Damage",
+            status: "Damage",
+            icon: "!"
+        }
+    ];
+
+    // Get status count
+    const getCount = (status) => {
+        return pageHeadData.find(
+            item => item[1] === status
+        )?.[2] ?? 0;
     };
 
-    getItemStatus();
-}, [pagename, mode, token]);
-    
-    const available= pageHeadData.find(item=> item[1]=== "Available")?.[2] ?? 0;
+    // Calculate total
+    const total =
+        getCount("Available") +
+        getCount("Assigned") +
+        getCount("Repair") +
+        getCount("Damage");
 
-    const assigned = pageHeadData.find(item=>item[1] ==="Assigned")?.[2] ?? 0;
-    const damaged = pageHeadData.find(item=>item[1] === "Damage")?.[2] ?? 0;
+    return (
+        <div className="pageboder">
 
-    const total = available + damaged + assigned;
-   
-    return(
-         <div className="pageboder">
-                <div className="pagehead">
-                    <h1>{pageHeadData[0]?.[0] ?? pagename}</h1>
-                </div>
-
-                <div className="stats">
-                    <div className="stat">
-                        <div>
-                            <small>Total Items</small>
-                            <strong>{total}</strong>
-                        </div>
-                        <div className="icon">📦</div>
-                    </div>
-
-                    <div className="stat">
-                        <div>
-                            <small>Available</small>
-                            <strong>{available}</strong>
-                        </div>
-                        <div className="icon">✓</div>
-                    </div>
-
-                    <div className="stat">
-                        <div>
-                            <small>Assigned</small>
-                            <strong>{assigned}</strong>
-                        </div>
-                        <div className="icon">↗</div>
-                    </div>
-
-                    <div className="stat">
-                        <div>
-                            <small>Damage</small>
-                            <strong>{damaged}</strong>
-                        </div>
-                        <div className="icon">!</div>
-                    </div>
-                </div>
+            <div className="pagehead">
+                <h1>{pagename}</h1>
             </div>
 
-    )
+            <div className="stats">
+
+                {statusConfig.map((item, index) => {
+
+                    const count = item.status === null
+                        ? total
+                        : getCount(item.status);
+
+                    return (
+                        <div className="stat" key={index}>
+                            <div>
+                                <small>{item.label}</small>
+                                <strong>{count}</strong>
+                            </div>
+
+                            <div className="icon">
+                                {item.icon}
+                            </div>
+                        </div>
+                    );
+                })}
+
+            </div>
+        </div>
+    );
 }

@@ -2,11 +2,15 @@
 import { useEffect, useMemo, useState } from "react";
 import "./RoleManagement.css";
 import { useAuth } from "../../Hooks/useAuth";
-import { getRole } from "../../Services/roleService";
+import { getRole ,addRole} from "../../Services/roleService";
 import { getPermission, asignRolePermission } from "../../Services/permessionService";
+import AddItemButton from "../../Components/Common/Button/AddItemButton";
 
 export default function RoleManagement() {
     const { token } = useAuth();
+    const [open,setOpen]=useState(false);
+    const [newRoleName, setNewRoleName] = useState("");
+    const [adding,setAdding]=useState(false)
     const [roles, setRoles] = useState([]);
     const [permissionGroups, setPermissionGroup] = useState([]);
     const [selectedRoleId, setSelectedRoleId] = useState(null);
@@ -22,8 +26,8 @@ export default function RoleManagement() {
                 setLoading(true);
                 setError("");
                 const [roleResponse, permissionResponse] = await Promise.all([
-                    getRole(token),
-                    getPermission(token)
+                    getRole(),
+                    getPermission()
                 ]);
                 setRoles(roleResponse);
                 setPermissionGroup(permissionResponse);
@@ -51,6 +55,7 @@ export default function RoleManagement() {
         setRoles(currentRoles =>
             currentRoles.map(role => {
                 if (role.id !== selectedRoleId) return role;
+                
                 const hasPermission = role.permissions.some(p => p.id === permissionId);
                 return {
                     ...role,
@@ -63,6 +68,48 @@ export default function RoleManagement() {
         setSavedMessage("");
         setError("");
     };
+    const handleAddRole = async () => {
+    const name = newRoleName.trim();
+
+    if (!name) {
+        setError("Please enter role name.");
+        return;
+    }
+
+    if (roles.some(role => role.name.toUpperCase() === name.toUpperCase())) {
+        setError("Role already exists.");
+        return;
+    }
+
+    try {
+        setAdding(true);
+        setError("");
+        setSavedMessage("");
+
+        await addRole(name);
+
+        const updatedRoles = await getRole();
+
+        setRoles(updatedRoles);
+
+        const newRole = updatedRoles.find(
+            role => role.name.toUpperCase() === name.toUpperCase()
+        );
+
+        if (newRole) {
+            setSelectedRoleId(newRole.id);
+        }
+
+        setNewRoleName("");
+        setSavedMessage("Role created successfully!");
+
+    } catch (error) {
+        console.error("Add Role Error:", error);
+        setError(error.message || "Failed to create role.");
+    } finally {
+        setAdding(false);
+    }
+};
 
     const handleSave = async () => {
         if (!selectedRole || saving) return;
@@ -74,8 +121,8 @@ export default function RoleManagement() {
                 rolename: selectedRole.name,
                 permission: selectedRole.permissions.map(p => p.name)
             };
-            console.log("Request Data:", data);
-            await asignRolePermission(token, data);
+            
+            await asignRolePermission(data);
             setSavedMessage("Permissions saved successfully!");
         } catch (error) {
             console.error("Save Permission Error:", error);
@@ -101,6 +148,23 @@ export default function RoleManagement() {
             <section className="role-layout">
                 {/* Role List */}
                 <aside className="role-panel">
+                    {open &&  
+                        <div className="role-add">
+                            <input
+                                type="text"
+                                placeholder="Enter role name"
+                                value={newRoleName}
+                                onChange={(e) => setNewRoleName(e.target.value)}
+                            />
+                             <button
+                                type="button"
+                                onClick={handleAddRole}
+                                disabled={adding}
+                            >
+                                {adding ? "Adding..." : "+ Add Role"}
+                            </button>
+                        </div> 
+                    }
                     <div className="role-panel__heading">
                         <h2>Roles</h2>
                         <span>{roles.length}</span>
@@ -200,6 +264,7 @@ export default function RoleManagement() {
                     {!loading && !selectedRole && <p>No roles available.</p>}
                 </section>
             </section>
+            <AddItemButton BtnName="Add Role" onOpen={()=>setOpen(true)}/>
         </main>
     );
 }

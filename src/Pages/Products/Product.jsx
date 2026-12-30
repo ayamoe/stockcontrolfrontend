@@ -15,9 +15,8 @@ import {
 import { getFields } from "../../Services/config/fieldConfig";
 import Pagehead from "../../Components/Common/Table/PageHead";
 
-export default function Product({ name }) {
-
-    const { token } = useAuth();
+export default function Product({ name ,pagehead}) {
+    const {token}=useAuth();
     const { pagesize, mode, setMode } = useApp();
 
     const [open, setOpen] = useState(false);
@@ -29,7 +28,7 @@ export default function Product({ name }) {
 
     const getProduct = async () => {
         try {
-            const data = await getProducts(token, pagesize, name);
+            const data = await getProducts( pagesize, name);
             setProduct(data?.content || []);
         } catch (error) {
             console.error(error);
@@ -47,7 +46,6 @@ export default function Product({ name }) {
             if (selectedProduct) {
 
                 const response = await updateProducts(
-                    token,
                     data,
                     name,
                     selectedProduct.id
@@ -67,7 +65,7 @@ export default function Product({ name }) {
             } else {
 
                 const response = await setProducts(
-                    token,
+    
                     data,
                     name
                 );
@@ -106,11 +104,11 @@ export default function Product({ name }) {
         setProduct([]);
         getProduct();
 
-    }, [token, pagesize, name, mode]);
+    }, [ pagesize, name, mode]);
 
     return (
         <div>
-            <Pagehead pagename={name} />
+           {pagehead && <Pagehead pagename={name} />}
 
             <Table
                 data={product}
@@ -119,6 +117,7 @@ export default function Product({ name }) {
                 assignItem={true}
                 onEdit={handleEdit}
                 edit = {true}
+                isDirectItem={false}
             />
 
             <ItemModal

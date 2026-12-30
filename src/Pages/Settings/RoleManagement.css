@@ -286,6 +286,33 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+.role-add {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+}
+
+.role-add input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.role-add button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.role-add button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
 @media (max-width: 850px) {
     .role-layout {

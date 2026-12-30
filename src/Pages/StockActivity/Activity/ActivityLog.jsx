@@ -13,7 +13,7 @@ export default function ActivityLog(){
         );
            useEffect(()=>{
         const getProducts=async()=>{
-            const data =await getActivityLog(token);
+            const data =await getActivityLog();
             console.log(data)
             setProduct(data)
         }
@@ -21,7 +21,7 @@ export default function ActivityLog(){
     },[token])
     return(
         <div>
-            <Table data={product} fields={fields} pagename="activitylog" assignItem={false} edit={false} />
+            <Table data={product} fields={fields} pagename="activitylog" assignItem={false} edit={false} isDirectItem={true}/>
           
         </div>
     )

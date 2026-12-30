@@ -1,38 +1,26 @@
-const API_URL=import.meta.env.VITE_API_URL;
-export const getDepartment=async(token) =>{
-    const response = await fetch(`${API_URL}/dept/read`,{
-        method: "GET",
-        headers : {
-            Authorization : `Bearer ${token}`
-        }
-    })
-    const text = await response.text();
 
-    console.log("STATUS:", response.status);
-    console.log("RAW RESPONSE:", text);
+import api from "./api";
 
-    if (!response.ok) {
-        throw new Error(text || "Failed to get products");
-    }
+// GET Department
+export const getDepartment = async () => {
+    const data = await api("/dept/read", {
+        method: "GET"
+    });
 
-    return text ? JSON.parse(text) : null;
-}
-export const createDepartment= async(token,name,location) => {
-    const response = await fetch(`${API_URL}/dept/create`,{
-        method : "POST",
-        headers : {
-            Authorization : `Bearer ${token}`,
-            "Content-Type" : "application/json"
-        },
-        body : JSON.stringify({
-            name : name,
-            location : location,
-        })
-    })
-      const data= await response.json();
-    if(!response.ok){
-        throw new Error(data.message || "Failed to get Permission");
-    }
+    console.log("DEPARTMENT DATA:", data);
+
     return data;
-    
-}
+};
+
+// POST Create Department
+export const createDepartment = async (name, location) => {
+    const data = await api("/dept/create", {
+        method: "POST",
+        body: JSON.stringify({
+            name,
+            location
+        })
+    });
+
+    return data;
+};
